@@ -1,0 +1,1 @@
+[{"name":"Make it a Quote","type":3},{"description":"指定したユーザーの発言として、名言風の画像を捏造します","name":"quote","options":[{"description":"発言者にするユーザー","name":"user","required":true,"type":6},{"description":"発言したことにするテキスト (最大300文字)","max_length":300,"name":"text","required":true,"type":3}],"type":1}]
