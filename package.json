@@ -6,7 +6,7 @@
   "description": "メッセージや任意のテキストから「名言風」捏造画像を生成する Discord Bot (Make It a Quote 形式)",
   "devDependencies": {
     "@types/node": "^24.0.0",
-    "prettier": "^3.6.2",
+    "prettier": "^3.10.3",
     "typescript": "^5.9.3"
   },
   "engines": {
