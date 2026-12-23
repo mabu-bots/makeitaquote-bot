@@ -1,6 +1,4 @@
-// ==================
-// テスト: レンダラ
-// ==================
+// 🧪 テスト: レンダラ
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createCanvas } from "@napi-rs/canvas";
@@ -14,9 +12,7 @@ import {
 function solidAvatar() {
   const c = createCanvas(400, 400);
   const ctx = c.getContext("2d");
-  // --------------------------------------
-  // 赤（グレースケール化の確認用に色付き）
-  // --------------------------------------
+  // 🧪 赤（グレースケール化の確認用に色付き）
   ctx.fillStyle = "#c0392b";
   ctx.fillRect(0, 0, 400, 400);
   return c;
@@ -29,13 +25,9 @@ test("PNG が生成され、サイズが 1200x630 である", async () => {
     username: "test_taro",
     avatar: solidAvatar(),
   });
-  // ------------------
-  // PNG シグネチャ
-  // ------------------
+  // 📌 PNG シグネチャ
   assert.deepEqual([...png.subarray(0, 4)], [0x89, 0x50, 0x4e, 0x47]);
-  // -------------------------------------
-  // IHDR の幅・高さ（ビッグエンディアン）
-  // -------------------------------------
+  // 📌 IHDR の幅・高さ（ビッグエンディアン）
   assert.equal(png.readUInt32BE(16), IMAGE_WIDTH);
   assert.equal(png.readUInt32BE(20), IMAGE_HEIGHT);
   assert.ok(png.length > 10_000, "画像が極端に小さくないこと");
@@ -67,9 +59,7 @@ test("バリアント: exact と standard で異なる画像になる (高精度
   const exact = await renderQuoteImage({ ...base, variant: "exact" });
   const standard = await renderQuoteImage({ ...base, variant: "standard" });
   assert.notDeepEqual(exact, standard);
-  // -------------------------------------------------
-  // 未指定時は standard（高精度版は明示した経路だけ）
-  // -------------------------------------------------
+  // 📌 未指定時は standard（高精度版は明示した経路だけ）
   const fallback = await renderQuoteImage({ ...base });
   assert.deepEqual(fallback, standard);
 });

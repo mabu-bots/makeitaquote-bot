@@ -1,8 +1,6 @@
-// ------------------------------------------------------------
-// Minimal structured logger with LOG_LEVEL filtering.
+// 📌 Minimal structured logger with LOG_LEVEL filtering.
 // The [exec] execution-log line format is separate (execution-log.ts)
 // and intentionally unchanged for log compatibility.
-// ------------------------------------------------------------
 import type { LogLevel } from "../config/config.js";
 
 const ORDER: Record<LogLevel, number> = {

@@ -1,12 +1,10 @@
-// ------------------------------------------------------------
-// Import-boundary check for the layered architecture.
+// 📌 Import-boundary check for the layered architecture.
 // config   -> (nothing)
 // platform -> config, platform        (no discord.js)
 // domain   -> config, platform, domain (no discord.js types)
 // discord  -> all layers              (only layer importing discord.js)
 // entries (src/index.ts, deploy.ts, sample.ts) -> any layer, but
 // nothing may import an entry.
-// ------------------------------------------------------------
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -31,9 +29,7 @@ function* walk(dir) {
 
 function layerOf(path) {
   const [first] = relative(srcRoot, path).split(sep);
-  // -------------------
-  // entry files -> null
-  // -------------------
+  // 📌 entry files -> null
   return first in ALLOWED ? first : null;
 }
 

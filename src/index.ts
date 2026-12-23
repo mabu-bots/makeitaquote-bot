@@ -1,7 +1,5 @@
-// ------------------------------------------------------------
-// Composition root: config -> logger -> bot, plus process lifecycle
+// ⚙️ Composition root: config -> logger -> bot, plus process lifecycle
 // (graceful shutdown, unified error handling). No business logic here.
-// ------------------------------------------------------------
 import { loadConfig } from "./config/config.js";
 import { createBot } from "./discord/bot.js";
 import { createLogger } from "./platform/logger.js";

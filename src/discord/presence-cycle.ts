@@ -1,8 +1,6 @@
-// ------------------------------------------------------------
-// Presence-cycle adapter: applies domain/presence text to the client.
+// 📌 Presence-cycle adapter: applies domain/presence text to the client.
 // Returns a stop function for graceful shutdown. The elapsed-time origin
 // is fixed at the first start and never reset by reconnects.
-// ------------------------------------------------------------
 import { ActivityType, type Client } from "discord.js";
 import { nextPresenceSend, presenceCycleText } from "../domain/presence.js";
 import type { Logger } from "../platform/logger.js";

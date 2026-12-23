@@ -1,6 +1,4 @@
-// ========================================================
-// テスト: 利用制限（文字数上限・クールダウン・同時実行数）
-// ========================================================
+// 🧪 テスト: 利用制限（文字数上限・クールダウン・同時実行数）
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { buildCommands } from "../src/discord/commands.js";
@@ -51,9 +49,7 @@ test("クールダウン: 開始直後は残り時間を返し、経過後は再
 test("クールダウン: ユーザーごとに独立し、remainingMs は記録しない", () => {
   const tracker = new CooldownTracker(1000);
   assert.equal(tracker.remainingMs("user2", 0), 0);
-  // ------------------------------------------------------
-  // remainingMs を見ただけではクールダウンが始まらないこと
-  // ------------------------------------------------------
+  // 📌 remainingMs を見ただけではクールダウンが始まらないこと
   assert.equal(tracker.tryStart("user2", 0), 0);
   assert.equal(tracker.tryStart("user1", 0), 0);
   assert.equal(tracker.tryStart("user1", 500), 500);

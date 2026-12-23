@@ -1,8 +1,6 @@
-// ------------------------------------------------------------
-// User-facing Japanese strings, catalogued in one place so parity with
+// 🏗️ User-facing Japanese strings, catalogued in one place so parity with
 // the production bot is machine-checkable (tests/parity.test.ts against
 // tests/fixtures/strings.json, extracted from the original source).
-// ------------------------------------------------------------
 
 export const MESSAGES = {
   slashDescription: "指定したユーザーの発言として、名言風の画像を捏造します",

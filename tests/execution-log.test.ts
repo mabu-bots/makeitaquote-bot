@@ -1,6 +1,4 @@
-// ==============================
-// テスト: コマンド実行ログの整形
-// ==============================
+// 🧪 テスト: コマンド実行ログの整形
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {

@@ -1,6 +1,4 @@
-// ----------------------------------------------------------
-// Command definitions and registration (discord.js adapter).
-// ----------------------------------------------------------
+// 🤖 Command definitions and registration (discord.js adapter).
 import {
   ApplicationCommandType,
   ContextMenuCommandBuilder,
@@ -40,9 +38,7 @@ export function buildCommands(): RESTPostAPIApplicationCommandsJSONBody[] {
   return [context.toJSON(), slash.toJSON()];
 }
 
-// ------------------------------------------------------------
-// Register commands: guild-scoped when guildId is set, else global.
-// ------------------------------------------------------------
+// 🎨 Register commands: guild-scoped when guildId is set, else global.
 export async function registerCommands(
   token: string,
   clientId: string,

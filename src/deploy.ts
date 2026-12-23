@@ -1,7 +1,5 @@
-// ------------------------------------------------------------
-// Manual command registration (npm run deploy). The bot also registers
+// 🤖 Manual command registration (npm run deploy). The bot also registers
 // on startup, so this is only for registering ahead of time.
-// ------------------------------------------------------------
 import { loadConfig } from "./config/config.js";
 import { registerCommands } from "./discord/commands.js";
 

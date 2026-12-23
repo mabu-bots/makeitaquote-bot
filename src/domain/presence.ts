@@ -1,10 +1,8 @@
-// ------------------------------------------------------------
-// Presence cycle text/timing (pure logic; adapter in discord/).
+// 🤖 Presence cycle text/timing (pure logic; adapter in discord/).
 // Playing activity alternating every minute:
 // "<Bot名> | 起動して 1時間26分" / "<Bot名> | 現在時刻 19:24 JST"
 // The value for the next minute boundary is sent 200ms early to offset
 // presence propagation delay; phase is Unix-minute parity.
-// ------------------------------------------------------------
 
 export const PRESENCE_SEND_LEAD_MS = 200;
 

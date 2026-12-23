@@ -1,6 +1,4 @@
-// ===========================
-// テスト: READYウォッチドッグ
-// ===========================
+// 🧪 テスト: READYウォッチドッグ
 import assert from "node:assert/strict";
 import test from "node:test";
 import { ReadyWatchdog } from "../src/platform/watchdog.js";

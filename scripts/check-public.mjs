@@ -1,12 +1,10 @@
-// ------------------------------------------------------------
-// Public-readiness scan: fail if secrets or personal infrastructure
+// 📌 Public-readiness scan: fail if secrets or personal infrastructure
 // data leak into the repository (tracked text files; node_modules,
 // dist, data, .git excluded).
 // - Discord webhook URLs / bot-token shapes / private keys
 // - Snowflake-like IDs (17-20 digits) outside clearly-fake fixtures
 // (repeated digits, 1234567890..., 111222333444555666-style tests)
 // - Private IPs, tailnet names, hardcoded exact-variant user IDs
-// ------------------------------------------------------------
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";

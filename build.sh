@@ -1,7 +1,5 @@
 #!/usr/bin/env bash
-# ------------------------------------------------------------
-# One-command verification: install -> typecheck -> build -> test -> checks
-# ------------------------------------------------------------
+# 🧪 One-command verification: install -> typecheck -> build -> test -> checks
 set -euo pipefail
 cd "$(dirname "$0")"
 npm ci --no-audit --no-fund

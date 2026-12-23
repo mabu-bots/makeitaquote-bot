@@ -1,8 +1,6 @@
-// ------------------------------------------------------------
-// pm2 process definition (template — no real values).
+// 📌 pm2 process definition (template — no real values).
 // Usage: npm ci && npm run build && pm2 start deploy/ecosystem.config.cjs
 // Secrets live only in .env (loaded via Node's --env-file).
-// ------------------------------------------------------------
 const path = require("node:path");
 
 module.exports = {

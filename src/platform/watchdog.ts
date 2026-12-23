@@ -1,9 +1,7 @@
-// ------------------------------------------------------------
-// READY watchdog decision logic (pure). The discord.js adapter lives in
+// 🤖 READY watchdog decision logic (pure). The discord.js adapter lives in
 // src/discord/watchdog.ts. If READY never arrives (or is lost) for the
 // limit, the process exits so the supervisor (pm2/systemd) restarts it:
 // a half-open gateway connection does not always trigger reconnect.
-// ------------------------------------------------------------
 
 export const NOT_READY_LIMIT_MS = 120_000;
 export const WATCHDOG_INTERVAL_MS = 30_000;

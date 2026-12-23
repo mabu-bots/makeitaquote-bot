@@ -1,9 +1,7 @@
-// ------------------------------------------------------------
-// Delete-button authorization (pure logic). The customId embeds both
+// 🤖 Delete-button authorization (pure logic). The customId embeds both
 // user IDs, so the check works statelessly across restarts. Only the
 // quoted person and the creator may delete a generated image — the
 // person whose words were fabricated can always take it down.
-// ------------------------------------------------------------
 
 export const QUOTE_DELETE_CUSTOM_ID_PREFIX = "quote-delete";
 

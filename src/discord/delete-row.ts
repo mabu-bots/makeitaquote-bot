@@ -1,6 +1,4 @@
-// ------------------------------------------------------------
-// Delete-button component (discord.js adapter for domain/quote-delete).
-// ------------------------------------------------------------
+// 🤖 Delete-button component (discord.js adapter for domain/quote-delete).
 import { ActionRowBuilder, ButtonBuilder, ButtonStyle } from "discord.js";
 import { MESSAGES } from "../domain/messages.js";
 import { buildQuoteDeleteCustomId } from "../domain/quote-delete.js";

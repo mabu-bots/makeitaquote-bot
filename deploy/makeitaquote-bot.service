@@ -1,4 +1,4 @@
-# systemd unit template — adjust User/WorkingDirectory/ExecStart paths.
+# 💡 systemd unit template — adjust User/WorkingDirectory/ExecStart paths.
 [Unit]
 Description=makeitaquote-bot (Discord quote image bot)
 After=network-online.target
@@ -12,7 +12,7 @@ EnvironmentFile=/opt/makeitaquote-bot/.env
 ExecStart=/usr/bin/node dist/src/index.js
 Restart=on-failure
 RestartSec=5
-# The READY watchdog exits the process on a silent gateway stall;
+# 💡 The READY watchdog exits the process on a silent gateway stall;
 # Restart=on-failure brings it back.
 
 [Install]

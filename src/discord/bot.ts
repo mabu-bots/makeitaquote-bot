@@ -1,9 +1,7 @@
-// ------------------------------------------------------------
-// Bot wiring (discord.js adapter). Two entry points — message context
+// 🤖 Bot wiring (discord.js adapter). Two entry points — message context
 // menu "Make it a Quote" (real message) and /quote (arbitrary text) —
 // both reply with a 1200x630 quote image plus a delete button usable
 // only by the quoted person and the creator. No privileged intents.
-// ------------------------------------------------------------
 import {
   AttachmentBuilder,
   Client,
@@ -66,9 +64,7 @@ export function createBot(config: Config, logger: Logger): Bot {
     logger.error("Discord シャードでエラーが発生しました:", error);
   });
 
-  // ------------------------------------------------------------
   // Global display name (not server nickname), matching the original.
-  // ------------------------------------------------------------
   const displayNameOf = (user: User): string =>
     user.displayName ?? user.username;
 
@@ -90,9 +86,7 @@ export function createBot(config: Config, logger: Logger): Bot {
       });
       return false;
     }
-    // -------------------------------------------------------
-    // Rejected-for-busy attempts do not consume the cooldown.
-    // -------------------------------------------------------
+    // 📌 Rejected-for-busy attempts do not consume the cooldown.
     cooldown.record(interaction.user.id);
     return true;
   }
@@ -111,9 +105,7 @@ export function createBot(config: Config, logger: Logger): Bot {
       displayName,
       username: args.user.username,
       avatar,
-      // ---------------------------------------------------------
-      // Exact variant only through the gate in domain/variant.ts.
-      // ---------------------------------------------------------
+      // 📌 Exact variant only through the gate in domain/variant.ts.
       variant: selectVariant(
         args.route,
         interaction.user.id,
@@ -125,9 +117,7 @@ export function createBot(config: Config, logger: Logger): Bot {
       files: [new AttachmentBuilder(png, { name: "quote.png" })],
       components: [buildQuoteDeleteRow(args.user.id, interaction.user.id)],
     });
-    // -----------------------------------------------------------
-    // Audit archive (best-effort: failure never fails the reply).
-    // -----------------------------------------------------------
+    // 📌 Audit archive (best-effort: failure never fails the reply).
     if (config.archiveEnabled) {
       try {
         await saveQuoteArchive(
@@ -172,9 +162,7 @@ export function createBot(config: Config, logger: Logger): Bot {
           flags: MessageFlags.Ephemeral,
         });
       } catch {
-        // ---------------------------------
-        // Response itself failed; log only.
-        // ---------------------------------
+        // 📌 Response itself failed; log only.
       }
     }
   }
@@ -298,9 +286,7 @@ export function createBot(config: Config, logger: Logger): Bot {
           }
         }
       } catch {
-        // ---------------------------------
-        // Response itself failed; log only.
-        // ---------------------------------
+        // 📌 Response itself failed; log only.
       }
     }
   });

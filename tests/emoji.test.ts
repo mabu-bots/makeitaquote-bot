@@ -1,6 +1,4 @@
-// ========================================
-// テスト: 絵文字トークン化・解決・折り返し
-// ========================================
+// 🔐 テスト: 絵文字トークン化・解決・折り返し
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createCanvas } from "@napi-rs/canvas";
@@ -23,9 +21,7 @@ import {
   type MeasureFn,
 } from "../src/domain/quote/wrap.js";
 
-// ------------------------------------------------------------
-// 1文字 = 10px として測る決定的なモック（wrap.test.ts と同じ）
-// ------------------------------------------------------------
+// 🧪 1文字 = 10px として測る決定的なモック（wrap.test.ts と同じ）
 const measure: MeasureFn = (s) => [...s].length * 10;
 const measureAt =
   (size: number): MeasureFn =>
@@ -43,9 +39,7 @@ function dummyImage() {
 const okLoader: EmojiImageLoader = async () => dummyImage();
 const failLoader: EmojiImageLoader = async () => null;
 
-// ------------------
-// トークン化
-// ------------------
+// 🔐 トークン化
 test("絵文字なしのテキストは text トークン1つ", () => {
   const tokens = tokenizeRichText("ただの文章です");
   assert.deepEqual(tokens, [{ kind: "text", text: "ただの文章です" }]);
@@ -109,17 +103,13 @@ test("Discord カスタム絵文字 (静止画・アニメ) を分離する", ()
   );
 });
 
-// ------------------
-// Twemoji アセット名
-// ------------------
+// 📌 Twemoji アセット名
 test("Twemoji アセット名: ZWJ なしでは FE0F を落とす", () => {
   assert.equal(twemojiAssetCandidates("❤️")[0], "2764");
   assert.equal(twemojiAssetCandidates("1️⃣")[0], "31-20e3");
   assert.equal(twemojiAssetCandidates("💪🏽")[0], "1f4aa-1f3fd");
   assert.equal(twemojiAssetCandidates("🇯🇵")[0], "1f1ef-1f1f5");
-  // -------------------------------------------------------
-  // 第2候補は FE0F の有無を反転した予備（取得失敗時に試す）
-  // -------------------------------------------------------
+  // ⚠️ 第2候補は FE0F の有無を反転した予備（取得失敗時に試す）
   assert.equal(twemojiAssetCandidates("❤️")[1], "2764-fe0f");
 });
 
@@ -146,9 +136,7 @@ test("URL 生成と許可ホスト判定", () => {
   );
 });
 
-// ------------------
-// 解決
-// ------------------
+// 📌 解決
 test("解決: 取得できれば画像トークン、失敗すればテキストに戻る", async () => {
   const tokens = tokenizeRichText("a😀b");
   const ok = await resolveRichTokens(tokens, okLoader);
@@ -171,18 +159,14 @@ test("解決: カスタム絵文字は Discord CDN の URL で取得する", asy
   assert.equal(resolved[0].kind, "image");
 });
 
-// ------------------
-// 折り返し・計測
-// ------------------
+// 📌 折り返し・計測
 function resolvedOf(text: string): Promise<ResolvedToken[]> {
   return resolveRichTokens(tokenizeRichText(text), okLoader);
 }
 
 test("折り返し: 絵文字は分割されず、幅は正方形として数える", async () => {
   const tokens = await resolvedOf("あいうえお😀かきくけこ");
-  // ------------------------------------------------------------
-  // 文字10px・絵文字50px、上限100px: 「あいうえお」(50) + 😀(50) で1行目いっぱい
-  // ------------------------------------------------------------
+  // 📌 文字10px・絵文字50px、上限100px: 「あいうえお」(50) + 😀(50) で1行目いっぱい
   const lines = wrapRichText(tokens, 100, measure, 50);
   assert.equal(lines.length, 2);
   assert.equal(
@@ -195,9 +179,7 @@ test("折り返し: 絵文字は分割されず、幅は正方形として数え
 
 test("折り返し: 行頭禁則は絵文字の直後でも効く", async () => {
   const tokens = await resolvedOf("あい😀、う");
-  // ------------------------------------------------------------
-  // 幅: あ(10) い(10) 😀(50) で70。「、」は行頭禁則なので前の行に追い込む
-  // ------------------------------------------------------------
+  // 📌 幅: あ(10) い(10) 😀(50) で70。「、」は行頭禁則なので前の行に追い込む
   const lines = wrapRichText(tokens, 70, measure, 50);
   assert.equal(lines.length, 2);
   const firstText = lines[0]
@@ -219,9 +201,7 @@ test("fitRichText: 収まるサイズと行を返す", async () => {
   assert.equal(fit.lines.length, 1);
 });
 
-// ------------------
-// 描画スモーク
-// ------------------
+// 🎨 描画スモーク
 function solidAvatar() {
   const c = createCanvas(400, 400);
   const ctx = c.getContext("2d");

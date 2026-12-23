@@ -1,6 +1,4 @@
-// ==========================================================
-// テスト: アバター取得の制限（ホスト許可リスト・サイズ上限）
-// ==========================================================
+// 🧪 テスト: アバター取得の制限（ホスト許可リスト・サイズ上限）
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
@@ -10,9 +8,7 @@ import {
   isOverAvatarSizeLimit,
 } from "../src/domain/quote/avatar.js";
 
-// ------------------
-// 1x1 の透明 PNG
-// ------------------
+// 📌 1x1 の透明 PNG
 const TINY_PNG = Buffer.from(
   "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=",
   "base64",
@@ -51,9 +47,7 @@ function fakeResponse(opts: FakeResponseOptions = {}) {
   };
 }
 
-// ---------------------------------------------------------
-// globalThis.fetch を差し替えて fn を実行し、終わったら戻す
-// ---------------------------------------------------------
+// 📌 globalThis.fetch を差し替えて fn を実行し、終わったら戻す
 async function withStubbedFetch(
   stub: (url: string) => unknown,
   fn: () => Promise<void>,

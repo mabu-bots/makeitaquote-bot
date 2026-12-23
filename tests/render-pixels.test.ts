@@ -1,8 +1,6 @@
-// ------------------------------------------------------------
-// Image-layout parity checks at the pixel level: dimensions, black
+// 📌 Image-layout parity checks at the pixel level: dimensions, black
 // background, grayscale avatar area, bright quote text on the right,
 // and a credit mark in the bottom-right corner.
-// ------------------------------------------------------------
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createCanvas, loadImage } from "@napi-rs/canvas";
@@ -59,32 +57,24 @@ function brightCount(
 for (const variant of ["standard", "exact"] as const) {
   test(`${variant}: レイアウト主要要素 (背景/グレースケール/本文/クレジット)`, async () => {
     const data = await renderPixels(variant);
-    // ----------------------------------------------
-    // Right side background is black away from text.
-    // ----------------------------------------------
+    // 📌 Right side background is black away from text.
     assert.deepEqual(pixel(data, 1190, 10), [0, 0, 0]);
-    // ------------------------------------------------------------
-    // Avatar area is grayscale (r == g == b) and not black at far left.
-    // ------------------------------------------------------------
+    // 📌 Avatar area is grayscale (r == g == b) and not black at far left.
     const [r, g, b] = pixel(data, 30, 315);
     assert.equal(r, g);
     assert.equal(g, b);
     assert.ok(r > 20, "アバター領域が描かれている");
-    // ------------------------------------------------------------
-    // Quote/name text: many bright pixels in the right-center block.
+    // 📌 Quote/name text: many bright pixels in the right-center block.
     // Actual counts are ~6000/~600 locally, so the thresholds keep a
     // wide margin for rasterizer differences while still catching a
     // missing text/credit render. Counts are in the messages so a CI
     // failure shows how far off the render was.
-    // ------------------------------------------------------------
     const textPixels = brightCount(data, 580, 1150, 150, 500, 180);
     assert.ok(
       textPixels > 500,
       `引用文・名前が描かれている (bright=${textPixels})`,
     );
-    // ---------------------------------------
-    // Credit text in the bottom-right corner.
-    // ---------------------------------------
+    // 🤖 Credit text in the bottom-right corner.
     const creditPixels = brightCount(data, 900, 1200, 590, 630, 60);
     assert.ok(
       creditPixels > 30,

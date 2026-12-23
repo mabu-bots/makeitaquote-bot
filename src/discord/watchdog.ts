@@ -1,7 +1,5 @@
-// ------------------------------------------------------------
-// READY watchdog adapter: polls client readiness, exits the process on
+// 📌 READY watchdog adapter: polls client readiness, exits the process on
 // a silent stall so the supervisor restarts it. Returns a stop function.
-// ------------------------------------------------------------
 import type { Client } from "discord.js";
 import type { Logger } from "../platform/logger.js";
 import {

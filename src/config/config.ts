@@ -1,32 +1,24 @@
-// ------------------------------------------------------------
-// Environment configuration: parsing, validation, typo detection.
+// ⚙️ Environment configuration: parsing, validation, typo detection.
 // .env is loaded by Node's --env-file (npm start / npm run deploy).
-// ------------------------------------------------------------
 
 export type LogLevel = "debug" | "info" | "warn" | "error";
 
 export interface Config {
   token: string;
   clientId: string;
-  // ---------------------------------------------------------
-  // When set, commands register to this guild only (instant).
-  // ---------------------------------------------------------
+  // 🎨 When set, commands register to this guild only (instant).
   guildId: string | null;
-  // ------------------------------------------------------------
-  // Users allowed to use the "exact" (indistinguishable-from-original)
+  // 🎨 Users allowed to use the "exact" (indistinguishable-from-original)
   // rendering variant, and only via the message context-menu route.
   // Empty (the default) disables the exact variant entirely: it is an
   // explicit opt-in because /quote can fabricate arbitrary text.
   // Set EXACT_ALLOWED_USER_ID (single) or EXACT_ALLOWED_USER_IDS
   // (comma-separated).
-  // ------------------------------------------------------------
   exactAllowedUserIds: readonly string[];
   archiveEnabled: boolean;
   archiveDir: string;
   logLevel: LogLevel;
-  // ------------------------------------------------------------
-  // Non-fatal configuration warnings (e.g. likely env-var typos).
-  // ------------------------------------------------------------
+  // ⚙️ Non-fatal configuration warnings (e.g. likely env-var typos).
   warnings: readonly string[];
 }
 
@@ -59,17 +51,13 @@ function editDistance(a: string, b: string): number {
   return dp[a.length][b.length];
 }
 
-// ------------------------------------------------------------
-// Flag env keys that look like typos of known keys (never fatal).
-// ------------------------------------------------------------
+// 📌 Flag env keys that look like typos of known keys (never fatal).
 export function detectEnvTypos(env: NodeJS.ProcessEnv): string[] {
   const warnings: string[] = [];
   for (const key of Object.keys(env)) {
     if ((KNOWN_ENV_KEYS as readonly string[]).includes(key)) continue;
-    // ------------------------------------------------------------
-    // Only consider keys plausibly meant for this bot, so unrelated
+    // 🤖 Only consider keys plausibly meant for this bot, so unrelated
     // process environment variables do not produce noise.
-    // ------------------------------------------------------------
     if (!/DISCORD|QUOTE|CLIENT|GUILD|EXACT|LOG_/.test(key)) continue;
     const near = KNOWN_ENV_KEYS.find((k) => editDistance(key, k) <= 2);
     if (near) {
