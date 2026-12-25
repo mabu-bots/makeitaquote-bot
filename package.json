@@ -24,7 +24,8 @@
     "sample": "node dist/src/sample.js",
     "start": "node --env-file=.env dist/src/index.js",
     "test": "node scripts/clean-dist.mjs && npm run build && node scripts/run-tests.mjs --test-concurrency=1",
-    "typecheck": "tsc --noEmit -p tsconfig.json"
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "audit": "npm audit --audit-level=high"
   },
   "type": "module",
   "version": "1.2.0",
