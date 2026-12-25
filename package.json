@@ -17,13 +17,13 @@
   "private": true,
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "check": "node scripts/check-boundaries.mjs && node scripts/check-public.mjs",
+    "check": "node scripts/check-boundaries.mjs && node scripts/check-public.mjs --history",
     "deploy": "node --env-file=.env dist/src/deploy.js",
     "format": "prettier --write \"src/**/*.ts\" \"tests/**/*.ts\" \"scripts/*.mjs\" \"package.json\" \"tsconfig.json\" \"deploy/*.cjs\" \".github/workflows/*.yml\" \".github/dependabot.yml\"",
     "format:check": "prettier --check \"src/**/*.ts\" \"tests/**/*.ts\" \"scripts/*.mjs\" \"package.json\" \"tsconfig.json\" \"deploy/*.cjs\" \".github/workflows/*.yml\" \".github/dependabot.yml\"",
     "sample": "node dist/src/sample.js",
     "start": "node --env-file=.env dist/src/index.js",
-    "test": "npm run build && node --test --test-concurrency=1 dist/tests/*.test.js",
+    "test": "node scripts/clean-dist.mjs && npm run build && node scripts/run-tests.mjs --test-concurrency=1",
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "type": "module",

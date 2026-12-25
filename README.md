@@ -71,12 +71,13 @@ intents (only the Guilds intent). Invite scopes are `bot` and `applications.comm
 ## Generated-image archive
 
 For abuse review, generated PNGs and metadata (generation time, route, guild/channel/message
-IDs, creator, quoted person, and text) are stored on the server.
+IDs, creator, quoted person, and text) can be stored on the server. This is **disabled by
+default** (opt-in) because it stores user IDs and quoted text.
 
 - Location: `data/archive/` (changeable via `QUOTE_ARCHIVE_DIR`)
 - Metadata: `index.jsonl` (one JSON object per line)
 - Retention: 30 days and at most 1,000 entries (oldest deleted first; `index.jsonl` itself is kept)
-- Disable with `QUOTE_ARCHIVE=off`
+- Enable with `QUOTE_ARCHIVE=on` (disabled by default)
 - If archiving fails, image generation still counts as successful
 
 ## Operations
@@ -114,7 +115,7 @@ To check rendering without connecting to Discord, run `npm run sample` to genera
 | GUILD_ID |  | When set, commands are registered only to that guild (for development); otherwise global |
 | EXACT_ALLOWED_USER_ID |  | User ID allowed to use the exact variant (single). Unset disables exact |
 | EXACT_ALLOWED_USER_IDS |  | Same as above, comma-separated for multiple users |
-| QUOTE_ARCHIVE |  | `off` / `false` / `0` disables the generated-image archive |
+| QUOTE_ARCHIVE |  | `on` / `true` / `1` enables the generated-image archive (disabled by default) |
 | QUOTE_ARCHIVE_DIR |  | Archive location (default: `data/archive`) |
 | LOG_LEVEL |  | `debug` / `info` / `warn` / `error` (default: `info`) |
 

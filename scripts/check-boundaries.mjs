@@ -34,7 +34,9 @@ function layerOf(path) {
 }
 
 const violations = [];
+let scanned = 0;
 for (const file of walk(srcRoot)) {
+  scanned += 1;
   const layer = layerOf(file);
   const text = readFileSync(file, "utf8");
   if (
@@ -45,10 +47,10 @@ for (const file of walk(srcRoot)) {
     violations.push(`${relative(root, file)} (${layer}) imports discord.js`);
   }
   for (const match of text.matchAll(
-    /(?:from\s+|import\s*\(\s*)["'](\.[^"']+)["']/g,
+    /(?:from\s+|import\s*\(\s*|import\s+)["'](\.[^"']+)["']/g,
   )) {
     const target = resolve(dirname(file), match[1].replace(/\.js$/, ".ts"));
-    if (!target.startsWith(srcRoot)) continue;
+    if (target !== srcRoot && !target.startsWith(srcRoot + sep)) continue;
     const targetLayer = layerOf(target);
     if (targetLayer === null) {
       violations.push(
@@ -62,9 +64,13 @@ for (const file of walk(srcRoot)) {
   }
 }
 
+if (scanned === 0) {
+  console.error("境界チェックの対象ファイルが0件のため失敗として扱います");
+  process.exit(1);
+}
 if (violations.length > 0) {
   console.error(`Import boundary violations (${violations.length}):`);
   for (const v of violations) console.error(`  ${v}`);
   process.exit(1);
 }
-console.log("Import boundaries OK");
+console.log(`Import boundaries OK (${scanned} files)`);

@@ -31,7 +31,7 @@ label) live in `src/domain/messages.ts` and are deep-compared against
 | Avatar fetch defenses (CDN allowlist, 10s, 5MB, content-type) + fallback avatar | ported `tests/avatar.test.ts` |
 | Emoji tokenizing/rendering (Unicode ZWJ/skin-tone/flag/keycap, custom emoji, Twemoji/Discord CDN only, 5s/1MB, text fallback) | ported `tests/emoji.test.ts` |
 | Wrap with Japanese kinsoku rules, size fitting, ellipsis truncation | ported `tests/wrap.test.ts` |
-| Archive: `data/archive/*.png` + `index.jsonl`, 30 days / 1000 items, `QUOTE_ARCHIVE=off`, best-effort | ported `tests/quote-archive.test.ts` |
+| Archive: `data/archive/*.png` + `index.jsonl`, 30 days / 1000 items, `QUOTE_ARCHIVE=on` (opt-in; default off), best-effort | ported `tests/quote-archive.test.ts` |
 | `[exec]` one-line log, no body text, chars only | ported `tests/execution-log.test.ts` |
 | Presence cycle (1-min alternate, Unix-minute parity, 200ms lead, JST) | ported `tests/presence-cycle.test.ts` |
 | READY watchdog 120s / 30s interval / exit(1) | ported `tests/watchdog.test.ts` |

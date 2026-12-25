@@ -40,8 +40,8 @@ test("ファイル名は時刻順に並び、作成者と引用された人のID
   );
 });
 
-test("QUOTE_ARCHIVE=off/false/0 で無効、それ以外と未設定は有効", () => {
-  assert.equal(archiveEnabled({}), true);
+test("QUOTE_ARCHIVE は未設定・off/false/0 で無効、on/true/1 で有効", () => {
+  assert.equal(archiveEnabled({}), false);
   assert.equal(archiveEnabled({ QUOTE_ARCHIVE: "off" }), false);
   assert.equal(archiveEnabled({ QUOTE_ARCHIVE: "OFF" }), false);
   assert.equal(archiveEnabled({ QUOTE_ARCHIVE: "false" }), false);

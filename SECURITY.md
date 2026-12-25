@@ -16,8 +16,8 @@ steps and the impact you observed.
   Make it a Quote bot. It is disabled unless `EXACT_ALLOWED_USER_ID(S)`
   is set, and even then only works via the message context-menu route.
   Think carefully before enabling it.
-- Generated images are archived under `data/archive/` by default for
-  abuse review; that directory contains user IDs and quoted text.
-  Restrict its permissions, or set `QUOTE_ARCHIVE=off`.
+- Generated-image archiving under `data/archive/` is disabled by default;
+  enable it only with `QUOTE_ARCHIVE=on` for abuse review. That directory
+  contains user IDs and quoted text, so restrict its permissions.
 - Avatar/emoji image fetching is restricted to an HTTPS host allowlist
   with timeout and size caps; do not widen it without review.

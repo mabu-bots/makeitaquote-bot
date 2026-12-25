@@ -106,12 +106,13 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     requireSnowflake("EXACT_ALLOWED_USER_ID(S)", id);
   }
 
+  // 🗄️ 生成画像アーカイブは本文・ユーザーIDを保存するため既定では無効。
+  // QUOTE_ARCHIVE=on/true/1 の明示 opt-in でのみ有効化する
   const archiveRaw = (env.QUOTE_ARCHIVE ?? "").trim().toLowerCase();
-  const archiveEnabled =
-    archiveRaw !== "off" && archiveRaw !== "false" && archiveRaw !== "0";
+  const archiveEnabled = ["on", "true", "1"].includes(archiveRaw);
   if (!["", "on", "true", "1", "off", "false", "0"].includes(archiveRaw)) {
     warnings.push(
-      `QUOTE_ARCHIVE=${env.QUOTE_ARCHIVE} は不明な値です (off/false/0 以外は有効として扱います)`,
+      `QUOTE_ARCHIVE=${env.QUOTE_ARCHIVE} は不明な値です (on/true/1 以外は無効として扱います)`,
     );
   }
 

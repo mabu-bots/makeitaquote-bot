@@ -8,8 +8,8 @@
 // - 無制限に溜めない: 保持は最大30日 かつ 最大1000件。超えた分は
 // 古い順に自動削除する（index.jsonl は監査用に残し、画像だけ消す）
 // - 保存に失敗しても画像生成自体は失敗させない（呼び出し側で握る）
-// - 止めたいときは環境変数 QUOTE_ARCHIVE=off。保存先は
-// QUOTE_ARCHIVE_DIR で変更可
+// - 既定では無効（opt-in）。有効化は環境変数 QUOTE_ARCHIVE=on。
+// 保存先は QUOTE_ARCHIVE_DIR で変更可
 import {
   appendFile,
   mkdir,
@@ -35,10 +35,10 @@ export interface QuoteArchiveEntry {
   text: string;
 }
 
-// 🔍 アーカイブ保存が有効かどうか（QUOTE_ARCHIVE=off で無効化）
+// 🔍 アーカイブ保存が有効かどうか（既定は無効、QUOTE_ARCHIVE=on で有効化）
 export function archiveEnabled(env: NodeJS.ProcessEnv = process.env): boolean {
   const v = (env.QUOTE_ARCHIVE ?? "").trim().toLowerCase();
-  return v !== "off" && v !== "false" && v !== "0";
+  return v === "on" || v === "true" || v === "1";
 }
 
 // 📁 アーカイブの保存先ディレクトリ

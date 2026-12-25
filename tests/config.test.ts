@@ -8,11 +8,11 @@ const BASE = {
   CLIENT_ID: "111111111111111111",
 };
 
-test("最小構成: exact は既定で無効、アーカイブ有効、LOG_LEVEL=info", () => {
+test("最小構成: exact とアーカイブは既定で無効、LOG_LEVEL=info", () => {
   const config = loadConfig({ ...BASE });
   assert.equal(config.guildId, null);
   assert.deepEqual(config.exactAllowedUserIds, []);
-  assert.equal(config.archiveEnabled, true);
+  assert.equal(config.archiveEnabled, false);
   assert.equal(config.archiveDir, "data/archive");
   assert.equal(config.logLevel, "info");
 });
@@ -44,7 +44,13 @@ test("exact 許可リストは単数・複数 env の両方を受け付ける", 
   ]);
 });
 
-test("QUOTE_ARCHIVE=off/false/0 で無効化、不明値は警告つきで有効", () => {
+test("QUOTE_ARCHIVE は on/true/1 の明示 opt-in でのみ有効、不明値は警告つきで無効", () => {
+  for (const v of ["on", "ON", "true", "1"]) {
+    assert.equal(
+      loadConfig({ ...BASE, QUOTE_ARCHIVE: v }).archiveEnabled,
+      true,
+    );
+  }
   for (const v of ["off", "OFF", "false", "0"]) {
     assert.equal(
       loadConfig({ ...BASE, QUOTE_ARCHIVE: v }).archiveEnabled,
@@ -52,7 +58,7 @@ test("QUOTE_ARCHIVE=off/false/0 で無効化、不明値は警告つきで有効
     );
   }
   const config = loadConfig({ ...BASE, QUOTE_ARCHIVE: "of" });
-  assert.equal(config.archiveEnabled, true);
+  assert.equal(config.archiveEnabled, false);
   assert.equal(config.warnings.length, 1);
 });
 
