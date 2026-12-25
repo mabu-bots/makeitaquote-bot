@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- バージョン管理を全リポジトリ共通の形へ統一した（SemVer、GPG署名タグ `vX.Y.Z`、CHANGELOGの `[Unreleased]` 運用、タグ起点のReleaseワークフローでのタグ・版表記一致検証）。
+
 - README・CONTRIBUTING・SECURITY を英日二本立てにした（英語が既定、日本語は `.ja.md`）。
 
 ### 変更

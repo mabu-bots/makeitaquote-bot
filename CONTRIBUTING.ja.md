@@ -26,3 +26,14 @@ npm run format:check
 
 英語の Conventional Commits（`feat:`、`fix:`、`docs:`、`test:`、`chore:`、
 `refactor:`）で書いてください。
+
+## バージョン管理
+
+- Semantic Versioningに従う。タグはGPG署名付きで、`vX.Y.Z`形式のみを使う。
+- 変更は `CHANGELOG.md` の `## [Unreleased]` へ記録し、リリース時に
+  その節を `## [X.Y.Z] - YYYY-MM-DD` へ改める。
+- バージョン表記（パッケージ定義、README、表示箇所、テスト）は
+  タグと同時に揃える。表記が古いままタグを打たない。
+- Releaseはタグpushを起点に `.github/workflows/release.yml` が作成し、
+  タグと版表記の一致とCHANGELOG該当節の存在を検証する。Release本文は
+  該当節の転記とし、本番反映・実機確認の状態を明記する。
