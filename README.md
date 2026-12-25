@@ -23,9 +23,9 @@ person and the creator can delete it on the spot.
 
 ## Rendering variants and the high-fidelity gate
 
-| Variant | Description |
-| --- | --- |
-| exact | High-fidelity variant aiming to match the original Make it a Quote bot, including credit, colors, spacing, and avatar placement |
+| Variant  | Description                                                                                                                        |
+| -------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| exact    | High-fidelity variant aiming to match the original Make it a Quote bot, including credit, colors, spacing, and avatar placement    |
 | standard | The regular variant, visibly distinguishable from the original: the credit shows this bot's own tag, and colors and spacing differ |
 
 **The exact variant is used only for the message context-menu route and only when the
@@ -38,10 +38,10 @@ every image uses standard.**
 
 ## Commands
 
-| Command | Type | Description |
-| --- | --- | --- |
-| Make it a Quote | Message command (context menu) | Turns the target message into a quote image of its author |
-| /quote | Slash command | Creates a quote image with the avatar and display name of `user` (required) and `text` (required, max 300 characters) |
+| Command         | Type                           | Description                                                                                                                                                                                                         |
+| --------------- | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Make it a Quote | Message command (context menu) | Turns the target message into a quote image of its author                                                                                                                                                           |
+| /quote          | Slash command                  | Creates a quote image with the avatar and display name of `user` (required) and `text` (required, max 300 characters); optional `color:true` keeps the avatar in color instead of grayscale (standard variant only) |
 
 Commands are registered automatically at startup (to the guild when `GUILD_ID` is set,
 otherwise globally). You can also register them manually with `npm run deploy`.
@@ -62,11 +62,11 @@ intents (only the Guilds intent). Invite scopes are `bot` and `applications.comm
 
 ## Usage limits
 
-| Limit | Value | Notes |
-| --- | --- | --- |
-| Maximum text length | 300 characters | Counted in code points. Enforced by the `/quote` option limit, and the context-menu route returns an error instead of silently truncating |
-| Cooldown | 10 seconds / user | Not consumed when a request is turned away due to congestion |
-| Concurrent renders | Up to 2 | Additional requests get a "busy" reply |
+| Limit               | Value             | Notes                                                                                                                                     |
+| ------------------- | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Maximum text length | 300 characters    | Counted in code points. Enforced by the `/quote` option limit, and the context-menu route returns an error instead of silently truncating |
+| Cooldown            | 10 seconds / user | Not consumed when a request is turned away due to congestion                                                                              |
+| Concurrent renders  | Up to 2           | Additional requests get a "busy" reply                                                                                                    |
 
 ## Generated-image archive
 
@@ -108,16 +108,16 @@ To check rendering without connecting to Discord, run `npm run sample` to genera
 
 ## Configuration
 
-| Variable | Required | Description |
-| --- | --- | --- |
-| DISCORD_TOKEN | ✅ | Bot token |
-| CLIENT_ID | ✅ | Application ID (for command registration) |
-| GUILD_ID |  | When set, commands are registered only to that guild (for development); otherwise global |
-| EXACT_ALLOWED_USER_ID |  | User ID allowed to use the exact variant (single). Unset disables exact |
-| EXACT_ALLOWED_USER_IDS |  | Same as above, comma-separated for multiple users |
-| QUOTE_ARCHIVE |  | `on` / `true` / `1` enables the generated-image archive (disabled by default) |
-| QUOTE_ARCHIVE_DIR |  | Archive location (default: `data/archive`) |
-| LOG_LEVEL |  | `debug` / `info` / `warn` / `error` (default: `info`) |
+| Variable               | Required | Description                                                                              |
+| ---------------------- | -------- | ---------------------------------------------------------------------------------------- |
+| DISCORD_TOKEN          | ✅       | Bot token                                                                                |
+| CLIENT_ID              | ✅       | Application ID (for command registration)                                                |
+| GUILD_ID               |          | When set, commands are registered only to that guild (for development); otherwise global |
+| EXACT_ALLOWED_USER_ID  |          | User ID allowed to use the exact variant (single). Unset disables exact                  |
+| EXACT_ALLOWED_USER_IDS |          | Same as above, comma-separated for multiple users                                        |
+| QUOTE_ARCHIVE          |          | `on` / `true` / `1` enables the generated-image archive (disabled by default)            |
+| QUOTE_ARCHIVE_DIR      |          | Archive location (default: `data/archive`)                                               |
+| LOG_LEVEL              |          | `debug` / `info` / `warn` / `error` (default: `info`)                                    |
 
 Configuration is validated at startup; invalid IDs or `LOG_LEVEL` values exit immediately with
 a clear error. Near-miss typos of known variable names (e.g. `DISCORD_TOKNE`) are reported as

@@ -93,7 +93,12 @@ export function createBot(config: Config, logger: Logger): Bot {
 
   async function replyWithQuote(
     interaction: QuoteInteraction,
-    args: { text: string; user: User; route: QuoteRoute },
+    args: {
+      text: string;
+      user: User;
+      route: QuoteRoute;
+      colorAvatar?: boolean;
+    },
   ): Promise<void> {
     const displayName = displayNameOf(args.user);
     const avatar = await avatarOrFallback(
@@ -112,6 +117,7 @@ export function createBot(config: Config, logger: Logger): Bot {
         config.exactAllowedUserIds,
       ),
       credit: client.user?.tag,
+      colorAvatar: args.colorAvatar,
     });
     const message = await interaction.editReply({
       files: [new AttachmentBuilder(png, { name: "quote.png" })],
@@ -214,7 +220,12 @@ export function createBot(config: Config, logger: Logger): Bot {
     if (!(await tryBeginQuote(interaction))) return;
     try {
       await interaction.deferReply();
-      await replyWithQuote(interaction, { text, user, route: "slash" });
+      await replyWithQuote(interaction, {
+        text,
+        user,
+        route: "slash",
+        colorAvatar: interaction.options.getBoolean("color") ?? false,
+      });
     } finally {
       renderSemaphore.release();
     }

@@ -82,3 +82,35 @@ for (const variant of ["standard", "exact"] as const) {
     );
   });
 }
+
+test("colorAvatar: standardではアバターがカラーのまま、exactではグレースケール維持", async () => {
+  const avatar = createCanvas(400, 400);
+  const actx = avatar.getContext("2d");
+  actx.fillStyle = "#c0392b";
+  actx.fillRect(0, 0, 400, 400);
+  for (const [variant, expectColor] of [
+    ["standard", true],
+    ["exact", false],
+  ] as const) {
+    const png = await renderQuoteImage({
+      text: "テストの名言です",
+      displayName: "テスト太郎",
+      username: "test_taro",
+      avatar,
+      variant,
+      colorAvatar: true,
+    });
+    const img = await loadImage(png);
+    const canvas = createCanvas(IMAGE_WIDTH, IMAGE_HEIGHT);
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(img, 0, 0);
+    const data = ctx.getImageData(0, 0, IMAGE_WIDTH, IMAGE_HEIGHT).data;
+    const [r, g, b] = pixel(data, 30, 315);
+    if (expectColor) {
+      assert.ok(r > g + 30 && r > b + 30, `カラー維持 (r=${r} g=${g} b=${b})`);
+    } else {
+      assert.equal(r, g);
+      assert.equal(g, b);
+    }
+  }
+});

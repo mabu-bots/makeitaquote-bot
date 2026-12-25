@@ -20,6 +20,8 @@ export const MESSAGES = {
     `テキストが長すぎます (${length}文字)。` +
     `名言画像にできるのは最大${max}文字までです。短いメッセージでお試しください。`,
   emptyText: "テキストが空です。",
+  colorOptionDescription:
+    "アバターをカラーのまま表示する（省略時はグレースケール）",
   generationFailed:
     "画像の生成に失敗しました。時間をおいてもう一度お試しください。",
 } as const;

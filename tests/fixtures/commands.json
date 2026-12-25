@@ -1,1 +1,32 @@
-[{"name":"Make it a Quote","type":3},{"description":"指定したユーザーの発言として、名言風の画像を捏造します","name":"quote","options":[{"description":"発言者にするユーザー","name":"user","required":true,"type":6},{"description":"発言したことにするテキスト (最大300文字)","max_length":300,"name":"text","required":true,"type":3}],"type":1}]
+[
+  {
+    "name": "Make it a Quote",
+    "type": 3
+  },
+  {
+    "options": [
+      {
+        "name": "user",
+        "description": "発言者にするユーザー",
+        "required": true,
+        "type": 6
+      },
+      {
+        "type": 3,
+        "name": "text",
+        "description": "発言したことにするテキスト (最大300文字)",
+        "required": true,
+        "max_length": 300
+      },
+      {
+        "name": "color",
+        "description": "アバターをカラーのまま表示する（省略時はグレースケール）",
+        "required": false,
+        "type": 5
+      }
+    ],
+    "name": "quote",
+    "description": "指定したユーザーの発言として、名言風の画像を捏造します",
+    "type": 1
+  }
+]

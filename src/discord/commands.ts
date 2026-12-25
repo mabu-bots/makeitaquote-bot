@@ -33,6 +33,12 @@ export function buildCommands(): RESTPostAPIApplicationCommandsJSONBody[] {
         .setDescription(MESSAGES.textOptionDescription(MAX_QUOTE_TEXT_LENGTH))
         .setRequired(true)
         .setMaxLength(MAX_QUOTE_TEXT_LENGTH),
+    )
+    .addBooleanOption((o) =>
+      o
+        .setName("color")
+        .setDescription(MESSAGES.colorOptionDescription)
+        .setRequired(false),
     );
 
   return [context.toJSON(), slash.toJSON()];

@@ -109,6 +109,9 @@ export interface QuoteImageInput {
   // "standard" = 本家と見分けがつく従来版。未指定時は standard
   // （高精度版は明示した経路でのみ使う。悪用防止）
   variant?: "exact" | "standard";
+  // 🎨 アバターをカラーのまま描くか（standard のみ有効。exact は
+  // 本家一致のため常にグレースケール。既定は従来どおりグレースケール）
+  colorAvatar?: boolean;
   // 🤖 ©️ standard 時の右下クレジット（Bot 自身のタグ）。
   // exact 時は本家と同一の固定文字列を使う
   credit?: string;
@@ -127,6 +130,7 @@ const GRAYSCALE_ROWS_PER_CHUNK = 64;
 async function grayscaleAvatarCanvas(
   avatar: Image | Canvas,
   exact = false,
+  color = false,
 ): Promise<Canvas> {
   const w = AVATAR_WIDTH;
   const h = IMAGE_HEIGHT;
@@ -144,6 +148,8 @@ async function grayscaleAvatarCanvas(
     const dh = avatar.height * scale;
     ctx.drawImage(avatar, (w - dw) / 2, (h - dh) / 2, dw, dh);
   }
+  // 🎨 カラー表示では画素変換を丸ごと省く（配置は従来と同一）
+  if (color && !exact) return off;
   const data = ctx.getImageData(0, 0, w, h);
   const px = data.data;
   for (let y = 0; y < h; y++) {
@@ -239,7 +245,11 @@ export async function renderQuoteImage(
   // 👤 アバター（グレースケール）と、右へ向けて黒に消えるフェード。
   // フェードはアバター領域の右端（640）より手前で完了させ、写真の
   // 切り目が見えないようにする。
-  ctx.drawImage(await grayscaleAvatarCanvas(input.avatar, exact), 0, 0);
+  ctx.drawImage(
+    await grayscaleAvatarCanvas(input.avatar, exact, input.colorAvatar),
+    0,
+    0,
+  );
   if (exact) {
     // 🎯 本家実測: フェードは縦一様ではなく「黒い霧」のような斜め
     // グラデーション。座標 u = x + 0.25 * (630 - y) に対して
