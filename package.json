@@ -1,7 +1,7 @@
 {
   "dependencies": {
     "@napi-rs/canvas": "^0.1.80",
-    "discord.js": "^14.25.1"
+    "discord.js": "^14.29.0"
   },
   "description": "メッセージや任意のテキストから「名言風」捏造画像を生成する Discord Bot (Make It a Quote 形式)",
   "devDependencies": {
