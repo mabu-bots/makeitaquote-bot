@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- `.gitignore` を補完した（`.env.*` を対象にし `.env.example` のみ例外として残す形へそろえ、`.DS_Store` も追加。`.env.local` 等の環境ファイルが誤って追跡されないようにする）
+
 - 依存関係の安定化機構を追加: CIで `npm run audit`（`npm audit --audit-level=high`）によりロックファイルの依存を監査し、Dependabotは週次でminor/patchをグループ化・majorは個別PRとし、更新・戻し手順をCONTRIBUTINGへ明記した
 
 - `/quote` へ `color` オプションを追加: `color:true` でアバターをカラーのまま表示（standard描画のみ。exact描画と既定は従来どおりグレースケール）。類似プロジェクト Make it a Quote の color オプションの考え方を参考（出典: https://makeitaquote.ai/discord-bot/ ）
