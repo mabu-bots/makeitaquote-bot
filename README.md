@@ -146,8 +146,8 @@ npm run deploy      # コマンドだけを手動登録
 
 ## 関連文書
 
-- [貢献ガイド](CONTRIBUTING.ja.md)
-- [セキュリティポリシー](SECURITY.ja.md)
+- [貢献ガイド](CONTRIBUTING.md)
+- [セキュリティポリシー](SECURITY.md)
 - [変更履歴](CHANGELOG.md)
 - [行動規範](CODE_OF_CONDUCT.md)（英語）
 - [従来版との一致確認](docs/parity.md)（日本語）

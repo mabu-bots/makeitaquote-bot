@@ -158,7 +158,7 @@ The code itself is under the MIT License ([LICENSE](LICENSE)).
   uses standard).
 - The archive format (`data/archive/*.png` + `index.jsonl`) is unchanged and can be carried over.
 - Command definitions, message strings, and image layout are unchanged
-  ([docs/parity.md](docs/parity.md), in Japanese).
+  ([docs/parity.en.md](docs/parity.en.md)).
 
 ## Known issues
 
@@ -168,8 +168,8 @@ renders keep rendering frequency low, and supervisor auto-restart acts as a safe
 
 ## Related documents
 
-- [Contributing](CONTRIBUTING.md)
-- [Security policy](SECURITY.md)
+- [Contributing](CONTRIBUTING.en.md)
+- [Security policy](SECURITY.en.md)
 - [Changelog](CHANGELOG.md) (in Japanese)
-- [Code of conduct](CODE_OF_CONDUCT.md)
-- [Parity notes](docs/parity.md) (in Japanese)
+- [Code of conduct](CODE_OF_CONDUCT.en.md)
+- [Parity notes](docs/parity.en.md)

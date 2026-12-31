@@ -1,23 +1,21 @@
-# Security Policy
+# セキュリティポリシー
 
-[English](SECURITY.md) | [日本語](SECURITY.ja.md)
+[English](SECURITY.en.md) | [日本語](SECURITY.md)
 
-## Reporting a vulnerability
+## 脆弱性の報告
 
-Please report security issues privately to the maintainer (for example
-via GitHub's private vulnerability reporting if enabled on the
-repository) rather than opening a public issue. Include reproduction
-steps and the impact you observed.
+セキュリティ上の問題は、公開 Issue を開かず、メンテナーへ非公開で報告して
+ください（リポジトリで有効な場合は GitHub の Private vulnerability reporting
+など）。再現手順と、確認した影響を含めてください。
 
-## Notes for operators
+## 運用者向けの注意
 
-- Keep `DISCORD_TOKEN` only in `.env` (git-ignored); never commit it.
-- The "exact" rendering variant is indistinguishable from the original
-  Make it a Quote bot. It is disabled unless `EXACT_ALLOWED_USER_ID(S)`
-  is set, and even then only works via the message context-menu route.
-  Think carefully before enabling it.
-- Generated-image archiving under `data/archive/` is disabled by default;
-  enable it only with `QUOTE_ARCHIVE=on` for abuse review. That directory
-  contains user IDs and quoted text, so restrict its permissions.
-- Avatar/emoji image fetching is restricted to an HTTPS host allowlist
-  with timeout and size caps; do not widen it without review.
+- `DISCORD_TOKEN` は `.env`（gitignore 済み）だけに置き、コミットしないでください。
+- 「exact」レンダリングバリアントは本家の Make it a Quote Bot と見分けがつきません。
+  `EXACT_ALLOWED_USER_ID(S)` を設定しない限り無効で、設定してもメッセージの
+  右クリック経路でのみ動作します。有効化する前に慎重に検討してください。
+- 生成画像の `data/archive/` への保存は既定で無効です。悪用確認のため
+  `QUOTE_ARCHIVE=on` で有効化した場合、このディレクトリにはユーザー ID と
+  引用テキストが含まれるため、権限を制限してください。
+- アバター/絵文字画像の取得は、タイムアウトとサイズ上限付きの HTTPS ホスト
+  許可リストに制限されています。レビューなしに広げないでください。
