@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- READMEを日本語正本へ統一した: 日本語版を `README.md`、英語版を `README.en.md` とし、言語切替リンクを更新した（旧 `README.ja.md` は廃止）
+
 - 依存関係の安定化機構を追加: CIで `npm run audit`（`npm audit --audit-level=high`）によりロックファイルの依存を監査し、Dependabotは週次でminor/patchをグループ化・majorは個別PRとし、更新・戻し手順をCONTRIBUTINGへ明記した
 
 - `/quote` へ `color` オプションを追加: `color:true` でアバターをカラーのまま表示（standard描画のみ。exact描画と既定は従来どおりグレースケール）。類似プロジェクト Make it a Quote の color オプションの考え方を参考（出典: https://makeitaquote.ai/discord-bot/ ）
